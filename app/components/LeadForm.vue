@@ -1,0 +1,67 @@
+<script setup lang="ts">
+import { clinic } from '~/data/clinic'
+
+const props = defineProps<{
+  goal: string
+  page: string
+}>()
+
+const name = ref('')
+const phone = ref('')
+const comment = ref('')
+const company = ref('')
+const pending = ref(false)
+const done = ref(false)
+const error = ref('')
+
+async function submit() {
+  pending.value = true
+  error.value = ''
+  done.value = false
+  try {
+    const response = await fetch('/lead.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name: name.value,
+        phone: phone.value,
+        comment: comment.value,
+        page: props.page,
+        company: company.value,
+      }),
+    })
+    const data = await response.json().catch(() => null) as { ok?: boolean, skipped?: boolean, error?: string } | null
+    if (!response.ok || !data?.ok) {
+      error.value = data?.error || 'Заявка не ушла. Позвоните, пожалуйста.'
+      return
+    }
+    if (!data.skipped) {
+      window.ym?.(114847709, 'reachGoal', props.goal)
+    }
+    done.value = true
+    name.value = ''
+    phone.value = ''
+    comment.value = ''
+  } catch {
+    error.value = 'Заявка не ушла. Позвоните, пожалуйста.'
+  } finally {
+    pending.value = false
+  }
+}
+</script>
+
+<template>
+  <form class="form" @submit.prevent="submit">
+    <label>Имя<input v-model="name" name="name" autocomplete="name" required></label>
+    <label>Телефон<input v-model="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+    <label>Комментарий, без медицинских подробностей<textarea v-model="comment" name="comment" /></label>
+    <label class="hp">Компания<input v-model="company" name="company" tabindex="-1" autocomplete="off"></label>
+    <button class="ln-btn ln-btn--primary" type="submit" :disabled="pending">
+      <span class="t-btn">{{ pending ? 'Отправляем' : 'Оставить заявку' }}</span>
+    </button>
+    <p v-if="done" class="form-status form-status--ok" role="status">Заявка отправлена на {{ clinic.email }}. Администратор перезвонит.</p>
+    <p v-if="error" class="form-status form-status--error" role="alert">{{ error }} Можно позвонить: {{ clinic.phone }}.</p>
+    <p class="t-fine">Письмо уходит на {{ clinic.email }}. Диагнозы и результаты анализов лучше не писать.</p>
+    <p class="t-fine">Отправляя заявку, вы соглашаетесь с <NuxtLink to="/politika">политикой конфиденциальности</NuxtLink>.</p>
+  </form>
+</template>
