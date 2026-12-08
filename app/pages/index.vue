@@ -293,7 +293,7 @@ const faq = [
     </div>
   </section>
 
-  <section id="faq" class="section section-veil">
+  <section id="faq" class="section">
     <div class="faq-split">
       <div class="faq-copy">
         <p class="t-eyebrow">Вопросы</p>
@@ -313,5 +313,5 @@ const faq = [
     </div>
   </section>
 
-  <LeadSection goal="lead_glavnaya" page="Главная" dark />
+  <LeadSection goal="lead_glavnaya" page="Главная" />
 </template>

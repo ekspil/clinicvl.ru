@@ -59,7 +59,7 @@ const authorities = [
 
   <LeadSection goal="lead_kontakty" page="Контакты" />
 
-  <section class="section">
+  <section id="info" class="section">
     <div class="stack">
       <div class="section-head section-head--left">
         <p class="t-eyebrow">Документы</p>
