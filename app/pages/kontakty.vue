@@ -1,42 +1,87 @@
 <script setup lang="ts">
-import { clinic } from '~/data/clinic'
+import { clinic, doctor } from '~/data/clinic'
 
 useClinicSeo(
-  'Запись в Clean Clinic, улица Адмирала Горшкова, 8',
-  'Адрес: г. Владивосток, ул. Адмирала Горшкова, 8. Телефон +7 (924) 720-30-20. Приём терапевта по записи.',
+  'Контакты Clean Clinic, улица Адмирала Горшкова, 8, Владивосток',
+  'Адрес: г. Владивосток, ул. Адмирала Горшкова, 8. Телефон +7 (924) 720-30-20. Приём терапевта по предварительной записи.',
   '/kontakty',
 )
 
+const authorities = [
+  {
+    title: 'Министерство здравоохранения Приморского края',
+    lines: ['690007, г. Владивосток, ул. 1-я Морская, д. 2', 'Телефон: (423) 241-35-14'],
+  },
+  {
+    title: 'Территориальный орган Росздравнадзора по Приморскому краю',
+    lines: ['690091, г. Владивосток, ул. Мордовцева, д. 3, 9-й этаж, офис 907', 'Телефон: (423) 222-42-46'],
+  },
+  {
+    title: 'Управление Роспотребнадзора по Приморскому краю',
+    lines: ['690095, г. Владивосток, ул. Сельская, д. 3'],
+  },
+]
 </script>
 
 <template>
-  <section class="page" id="zapis">
-    <div class="ln-inner split">
-      <div class="prose">
-        <p class="crumbs"><NuxtLink to="/">Главная</NuxtLink><span>/</span><span>Контакты</span></p>
-        <p class="t-eyebrow">Запись</p>
-        <h1 class="t-h2">г. {{ clinic.city }}, {{ clinic.address }}</h1>
-        <p class="t-lead">Индекс {{ clinic.postal }}. Приём по записи, без госпитализации.</p>
-        <ul class="contact-list">
-          <li>
-            <svg viewBox="0 0 14 14" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M3.1 1.3h1.8l.7 1.8-1.1.7a6.4 6.4 0 0 0 3.7 3.7l.7-1.1 1.8.7v1.8A1.1 1.1 0 0 1 9.6 10 8.4 8.4 0 0 1 2 2.4a1.1 1.1 0 0 1 1.1-1.1Z"/></svg>
-            <a class="t-bodyStrong" :href="clinic.phoneHref">{{ clinic.phone }}</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Zm8 1.8H8A3.2 3.2 0 0 0 4.8 8v8A3.2 3.2 0 0 0 8 19.2h8a3.2 3.2 0 0 0 3.2-3.2V8A3.2 3.2 0 0 0 16 4.8ZM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2Zm0 1.6A2.2 2.2 0 1 0 14.2 12 2.2 2.2 0 0 0 12 9.8Zm4.3-2.9a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9Z"/></svg>
-            <a :href="clinic.instagram" target="_blank" rel="noopener">{{ clinic.instagramLabel }}</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 14 14" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M7 1.1a4.1 4.1 0 0 0-4.1 4.1c0 3.1 4.1 7.7 4.1 7.7s4.1-4.6 4.1-7.7A4.1 4.1 0 0 0 7 1.1Zm0 5.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>
-            <a :href="clinic.map" target="_blank" rel="noopener">г. {{ clinic.city }}, {{ clinic.address }}</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 14 14" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M1.2 2.4h11.6v9.2H1.2V2.4Zm1.2 1.2v.4l4.6 2.8 4.6-2.8v-.4H2.4Zm9.2 6.8V6.2L7 9 2.4 6.2v4.2h9.2Z"/></svg>
-            <a :href="`mailto:${clinic.email}`">{{ clinic.email }}</a>
-          </li>
-        </ul>
+  <section class="page">
+    <div class="ln-inner">
+      <p class="crumbs"><NuxtLink to="/">Главная</NuxtLink><span>/</span><span>Контакты</span></p>
+      <div class="section-head section-head--left">
+        <p class="t-eyebrow">Контакты</p>
+        <h1 class="t-display page-h1">Clean Clinic <span>на Горшкова</span></h1>
+        <p class="t-lead">Приём врача-терапевта и капельницы по назначению. Запись предварительная — по телефону или через форму.</p>
       </div>
-      <LeadForm goal="lead_kontakty" page="Контакты" />
+      <div class="contact-cards">
+        <a class="contact-card" :href="clinic.phoneHref">
+          <span class="icon-dot icon-dot--lg"><UiIcon name="phone" :size="24" /></span>
+          <span class="t-small">Телефон для записи</span>
+          <span class="t-title">{{ clinic.phone }}</span>
+        </a>
+        <a class="contact-card" :href="clinic.map" target="_blank" rel="noopener">
+          <span class="icon-dot icon-dot--lg"><UiIcon name="pin" :size="24" /></span>
+          <span class="t-small">Адрес · {{ clinic.postal }}</span>
+          <span class="t-title">г. {{ clinic.city }}, {{ clinic.address }}</span>
+        </a>
+        <a class="contact-card" :href="clinic.instagram" target="_blank" rel="noopener">
+          <span class="icon-dot icon-dot--lg"><UiIcon name="instagram" :size="24" /></span>
+          <span class="t-small">Instagram</span>
+          <span class="t-title">{{ clinic.instagramLabel }}</span>
+        </a>
+        <a class="contact-card" :href="`mailto:${clinic.email}`">
+          <span class="icon-dot icon-dot--lg"><UiIcon name="mail" :size="24" /></span>
+          <span class="t-small">Почта</span>
+          <span class="t-title">{{ clinic.email }}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <LeadSection goal="lead_kontakty" page="Контакты" />
+
+  <section class="section">
+    <div class="stack">
+      <div class="section-head section-head--left">
+        <p class="t-eyebrow">Документы</p>
+        <h2 class="t-h2">Информация для пациентов</h2>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3 class="t-title">Виды медицинской помощи</h3>
+          <p class="t-body">Медицинская помощь в амбулаторных условиях: приём врача-терапевта и инфузионные процедуры в процедурном кабинете по назначению врача — в пределах лицензии. Госпитализация, помощь в условиях дневного и круглосуточного стационара не оказываются.</p>
+          <h3 class="t-title">Медицинские работники</h3>
+          <p class="t-body">{{ doctor.name }} — врач-терапевт.</p>
+          <h3 class="t-title">Бесплатная медицинская помощь</h3>
+          <p class="t-body">Оказывается в рамках Программы государственных гарантий на 2026 год и на плановый период 2027 и 2028 годов (постановление Правительства РФ от 29.12.2025 № 2188) и территориальной программы госгарантий Приморского края на 2026 год.</p>
+        </article>
+        <article class="info-card">
+          <h3 class="t-title">Контролирующие органы</h3>
+          <div v-for="item in authorities" :key="item.title" class="info-item">
+            <p class="t-bodyStrong">{{ item.title }}</p>
+            <p v-for="line in item.lines" :key="line" class="t-small">{{ line }}</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 </template>

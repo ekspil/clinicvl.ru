@@ -52,16 +52,16 @@ async function submit() {
 
 <template>
   <form class="form" @submit.prevent="submit">
-    <label>Имя<input v-model="name" name="name" autocomplete="name" required></label>
-    <label>Телефон<input v-model="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
-    <label>Комментарий, без медицинских подробностей<textarea v-model="comment" name="comment" /></label>
+    <p class="t-title">Заявка на приём</p>
+    <label>Имя<input v-model="name" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></label>
+    <label>Телефон<input v-model="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label>
+    <label>Комментарий<textarea v-model="comment" name="comment" placeholder="Удобное время для звонка" /></label>
     <label class="hp">Компания<input v-model="company" name="company" tabindex="-1" autocomplete="off"></label>
     <button class="ln-btn ln-btn--primary" type="submit" :disabled="pending">
       <span class="t-btn">{{ pending ? 'Отправляем' : 'Оставить заявку' }}</span>
     </button>
-    <p v-if="done" class="form-status form-status--ok" role="status">Заявка отправлена на {{ clinic.email }}. Администратор перезвонит.</p>
+    <p v-if="done" class="form-status form-status--ok" role="status">Спасибо, заявка отправлена. Администратор перезвонит.</p>
     <p v-if="error" class="form-status form-status--error" role="alert">{{ error }} Можно позвонить: {{ clinic.phone }}.</p>
-    <p class="t-fine">Письмо уходит на {{ clinic.email }}. Диагнозы и результаты анализов лучше не писать.</p>
-    <p class="t-fine">Отправляя заявку, вы соглашаетесь с <NuxtLink to="/politika">политикой конфиденциальности</NuxtLink>.</p>
+    <p class="t-fine">Нажимая кнопку, вы соглашаетесь с <NuxtLink to="/politika">политикой конфиденциальности</NuxtLink>. Диагнозы и результаты анализов в заявке писать не нужно.</p>
   </form>
 </template>

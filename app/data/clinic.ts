@@ -19,14 +19,14 @@ export const doctor = {
   name: 'Фургал Анна Валерьевна',
   role: 'Врач-терапевт, нутрициолог',
   focus: 'Превентивная медицина',
-  text: 'Ведёт приём в Clean Clinic на улице Адмирала Горшкова, 8. Консультация, разбор анализов и назначение инфузий, если они нужны.',
+  text: 'Ведёт приём в Clean Clinic на улице Адмирала Горшкова, 8. Консультация, разбор анализов и назначение капельниц, если они нужны.',
   photo: '/img/doctor.png',
 }
 
 export const nav = [
-  { to: '/#programs', label: 'Услуги' },
-  { to: '/#results', label: 'Клиника' },
+  { to: '/snizhenie-vesa', label: 'Снижение веса' },
   { to: '/iv-terapiya', label: 'Капельницы' },
+  { to: '/chek-apy', label: 'Анализы' },
   { to: '/vrachi', label: 'Врач' },
   { to: '/ceny', label: 'Цены' },
   { to: '/kontakty', label: 'Контакты' },

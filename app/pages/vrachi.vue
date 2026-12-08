@@ -6,6 +6,13 @@ useClinicSeo(
   'Фургал Анна Валерьевна, врач-терапевт и нутрициолог. Приём в Clean Clinic на улице Адмирала Горшкова, 8. Запись: +7 (924) 720-30-20.',
   '/vrachi',
 )
+
+const services = [
+  { icon: 'stethoscope', text: 'Консультация терапевта: жалобы, осмотр, образ жизни' },
+  { icon: 'flask', text: 'Назначение и расшифровка анализов' },
+  { icon: 'scale', text: 'Программа снижения веса без жёстких диет' },
+  { icon: 'droplet', text: 'Подбор капельниц, состав и дозировка' },
+]
 </script>
 
 <template>
@@ -14,21 +21,31 @@ useClinicSeo(
       <p class="crumbs"><NuxtLink to="/">Главная</NuxtLink><span>/</span><span>Врач</span></p>
       <div class="doctor-row">
         <img class="doctor-photo" :src="doctor.photo" :alt="doctor.name" width="336" height="420">
-        <div class="prose">
-          <p class="t-eyebrow">{{ doctor.role }}</p>
+        <div class="doctor-copy">
+          <p class="t-eyebrow">Ваш врач</p>
           <h1 class="t-h2">{{ doctor.name }}</h1>
-          <p class="t-lead">{{ doctor.focus }}. Приём в Clean Clinic на улице Адмирала Горшкова, 8.</p>
-          <PriceOffer note="до 31 декабря 2026" />
-          <p class="t-body">Первичный приём: обычно 2 000 ₽, до 31 декабря 2026 года — 91 ₽. Разберём жалобы и анализы, проведём осмотр и решим, нужна ли капельница.</p>
+          <p class="doctor-role">{{ doctor.role }}</p>
+          <ul class="doctor-tags">
+            <li><UiIcon name="stethoscope" :size="18" /> Терапевт</li>
+            <li><UiIcon name="leaf" :size="18" /> Нутрициолог</li>
+            <li><UiIcon name="shield" :size="18" /> Превентивная медицина</li>
+          </ul>
           <p class="t-body">{{ doctor.text }}</p>
+          <ul class="benefit-list">
+            <li v-for="item in services" :key="item.text">
+              <span class="icon-dot"><UiIcon :name="item.icon" :size="20" /></span>
+              <span class="t-body">{{ item.text }}</span>
+            </li>
+          </ul>
+          <PriceOffer note="первичный приём до 31 декабря" />
           <div class="ln-ctas">
-            <a class="ln-btn ln-btn--primary" :href="clinic.phoneHref"><span class="t-btn">Позвонить</span></a>
-            <NuxtLink class="ln-btn ln-btn--ghost" to="/kontakty"><span class="t-btnPlum">Оставить заявку</span></NuxtLink>
+            <a class="ln-btn ln-btn--primary" href="#zapis"><span class="t-btn">Записаться к врачу</span></a>
+            <a class="ln-btn ln-btn--ghost" :href="clinic.phoneHref"><span class="t-btnPlum">{{ clinic.phone }}</span></a>
           </div>
-          <p class="t-small">{{ clinic.city }}, {{ clinic.address }}. Запись заранее.</p>
-          <LeadForm goal="lead_vrach" page="Врач" />
         </div>
       </div>
     </div>
   </section>
+
+  <LeadSection goal="lead_vrach" page="Врач" title="Запишитесь к Анне Валерьевне" text="Администратор перезвонит и согласует удобные дату и время приёма." />
 </template>
