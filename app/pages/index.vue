@@ -9,7 +9,7 @@ useClinicSeo(
 )
 
 const trust = [
-  { icon: 'tag', title: 'Приём терапевта 91 ₽', text: 'вместо 2 000 ₽ до 31 декабря' },
+  { icon: 'stethoscope', title: 'Врач-терапевт, нутрициолог', text: 'приём по предварительной записи' },
   { icon: 'droplet', title: 'Более 250 капельниц', text: 'из 35 видов компонентов' },
   { icon: 'shield', title: 'Проверенные препараты', text: 'зарегистрированы в РФ' },
   { icon: 'flask', title: 'Анализы по назначению', text: 'без лишних обследований' },
@@ -95,38 +95,25 @@ const faq = [
 </script>
 
 <template>
-  <section id="hero">
-    <div class="ln-inner">
-      <div class="ln-plates">
-        <figure class="ln-plate ln-plate--tall">
-          <img src="/img/hero-person.jpg" alt="Девушка в мягком утреннем свете" width="1000" height="1503" loading="eager" fetchpriority="high" style="object-position: 68% 30%">
-        </figure>
-        <figure class="ln-plate ln-plate--short">
-          <img src="/img/hero-right.jpg" alt="Стройная девушка в спортивной одежде" width="1106" height="1382" loading="eager" style="object-position: center 22%">
-        </figure>
-      </div>
-      <div class="ln-copy">
+  <section id="hero" class="hero">
+    <img class="hero-bg" src="/img/hero-main.jpg" alt="Стройная улыбающаяся женщина в светлом интерьере" width="1280" height="720" loading="eager" fetchpriority="high">
+    <div class="hero-inner">
+      <div class="hero-copy">
         <p class="t-eyebrow">Clean Clinic · Владивосток, Адмирала Горшкова, 8</p>
-        <h1 class="t-display ln-h1">Поможем похудеть<br>без <span>ограничений</span>,<br>без <span>диет</span> и без <span>спорта</span></h1>
-        <p class="t-lead ln-lead">Не просто уберём лишнее, а найдём медицинскую причину. Начните с консультации терапевта — она стоит 91 ₽ до конца декабря.</p>
-        <div class="ln-ctas">
-          <a class="ln-btn ln-btn--primary" href="#zapis"><span class="t-btn">Записаться на приём</span></a>
-          <a class="ln-btn ln-btn--ghost" :href="clinic.phoneHref"><span class="t-btnPlum">{{ clinic.phone }}</span></a>
+        <h1 class="t-display hero-h1">Поможем похудеть без <span>ограничений</span>, без <span>диет</span> и без <span>спорта</span></h1>
+        <p class="t-lead hero-lead">Не просто уберём лишнее, а найдём медицинскую причину. Программу составляет врач-терапевт по вашим анализам.</p>
+        <div class="hero-promo">
+          <span class="hero-promo-label">Акция до 31 декабря</span>
+          <p class="hero-promo-title">Приём терапевта</p>
+          <p class="hero-promo-price">
+            <span class="hero-promo-new">91 ₽</span>
+            <s class="hero-promo-old"><span class="sr">Обычная цена</span>2 000 ₽</s>
+          </p>
         </div>
-        <dl class="ln-terms">
-          <div>
-            <dt>Консультация</dt>
-            <dd>Терапевт разбирает жалобы и анализы, составляет план. <s>2 000 ₽</s> <b>91 ₽</b> до 31 декабря.</dd>
-          </div>
-          <div>
-            <dt>Программа</dt>
-            <dd>Анализы и капельницы — только по назначению врача, с точной дозировкой.</dd>
-          </div>
-          <div>
-            <dt>Без очередей</dt>
-            <dd>Приём по предварительной записи, в удобное для вас время.</dd>
-          </div>
-        </dl>
+        <div class="ln-ctas hero-ctas">
+          <a class="ln-btn ln-btn--primary" href="#zapis"><span class="t-btn">Записаться за 91 ₽</span></a>
+          <a class="ln-btn ln-btn--ghost hero-phone" :href="clinic.phoneHref"><UiIcon name="phone" :size="18" /><span class="t-btnPlum">{{ clinic.phone }}</span></a>
+        </div>
       </div>
     </div>
   </section>
