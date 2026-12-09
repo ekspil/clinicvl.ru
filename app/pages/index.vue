@@ -189,7 +189,7 @@ const faq = [
         <p class="t-eyebrow">Направления</p>
         <h2 class="t-h2">С какими задачами работаем</h2>
       </div>
-      <div class="task-grid">
+      <div class="task-grid task-grid--compact">
         <article v-for="item in tasks" :key="item.title" class="task-card">
           <span class="icon-dot icon-dot--lg"><UiIcon :name="item.icon" :size="26" /></span>
           <h3 class="t-title">{{ item.title }}</h3>
@@ -251,7 +251,7 @@ const faq = [
         <p class="t-eyebrow">Специалист</p>
         <h2 class="t-h2">Ваш врач</h2>
       </div>
-      <article class="doctor-row">
+      <article class="doctor-row doctor-row--center">
         <img class="doctor-photo" :src="doctor.photo" :alt="doctor.name" width="336" height="420" loading="lazy">
         <div class="doctor-copy">
           <h3 class="t-h3">{{ doctor.name }}</h3>

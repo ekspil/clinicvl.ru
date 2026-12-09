@@ -12,6 +12,19 @@ function isCurrent(to: string) {
   }
   return route.path === to
 }
+
+const menuOpen = ref(false)
+
+watch(() => route.fullPath, () => {
+  menuOpen.value = false
+})
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') menuOpen.value = false
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
@@ -51,18 +64,52 @@ function isCurrent(to: string) {
       </nav>
       <div class="topbar-tools">
         <a class="top-phone" :href="clinic.phoneHref">{{ clinic.phone }}</a>
-        <NuxtLink class="ln-btn ln-btn--primary" :to="bookTo"><span class="t-btn">Записаться</span></NuxtLink>
+        <NuxtLink class="ln-btn ln-btn--primary top-book" :to="bookTo"><span class="t-btn">Записаться</span></NuxtLink>
+        <a class="mob-icon-btn mob-call" :href="clinic.phoneHref" :aria-label="`Позвонить: ${clinic.phone}`">
+          <UiIcon name="phone" :size="20" />
+        </a>
+        <button
+          class="mob-icon-btn mob-burger"
+          :class="{ 'is-open': menuOpen }"
+          type="button"
+          :aria-expanded="menuOpen"
+          aria-controls="mob-menu"
+          :aria-label="menuOpen ? 'Закрыть меню' : 'Открыть меню'"
+          @click="menuOpen = !menuOpen"
+        >
+          <span /><span /><span />
+        </button>
       </div>
     </div>
-    <nav class="mob-nav" aria-label="Разделы сайта">
-      <NuxtLink
-        v-for="item in nav"
-        :key="item.to"
-        class="t-navLink"
-        :class="{ 'is-current': isCurrent(item.to) }"
-        :to="item.to"
-        :aria-current="isCurrent(item.to) ? 'page' : undefined"
-      >{{ item.label }}</NuxtLink>
-    </nav>
+    <div id="mob-menu" class="mob-menu" :class="{ 'is-open': menuOpen }">
+      <nav class="mob-nav" aria-label="Разделы сайта">
+        <NuxtLink
+          v-for="item in nav"
+          :key="item.to"
+          class="t-navLink"
+          :class="{ 'is-current': isCurrent(item.to) }"
+          :to="item.to"
+          :aria-current="isCurrent(item.to) ? 'page' : undefined"
+        >{{ item.label }}</NuxtLink>
+      </nav>
+      <div class="mob-menu-contacts">
+        <a class="mob-menu-item" :href="clinic.phoneHref">
+          <UiIcon name="phone" :size="18" />
+          <span>{{ clinic.phone }}</span>
+        </a>
+        <a class="mob-menu-item" :href="clinic.map" target="_blank" rel="noopener">
+          <UiIcon name="pin" :size="18" />
+          <span>г. {{ clinic.city }}, {{ clinic.address }}</span>
+        </a>
+        <a class="mob-menu-item" :href="clinic.instagram" target="_blank" rel="noopener">
+          <UiIcon name="instagram" :size="18" />
+          <span>{{ clinic.instagramLabel }}</span>
+        </a>
+      </div>
+      <div class="mob-menu-ctas">
+        <NuxtLink class="ln-btn ln-btn--primary" :to="bookTo" @click="menuOpen = false"><span class="t-btn">Записаться</span></NuxtLink>
+        <NuxtLink class="ln-btn ln-btn--ghost" :to="bookTo" @click="menuOpen = false"><span class="t-btnPlum">Заказать звонок</span></NuxtLink>
+      </div>
+    </div>
   </header>
 </template>

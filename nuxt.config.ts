@@ -1,5 +1,6 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-12-08',
+  devServer: { host: '0.0.0.0' },
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
     public: {
