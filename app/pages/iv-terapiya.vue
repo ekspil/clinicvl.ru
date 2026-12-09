@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { clinic } from '~/data/clinic'
-import { drips } from '~/data/drips'
+import { drips, rub } from '~/data/drips'
 
 useClinicSeo(
   'Капельницы во Владивостоке — Clean Clinic на Горшкова',
@@ -9,7 +9,7 @@ useClinicSeo(
 )
 
 const facts = [
-  { icon: 'droplet', title: 'Более 250 капельниц', text: 'из 35 видов компонентов' },
+  { icon: 'droplet', title: 'Большой выбор капельниц', text: 'из 35 видов компонентов' },
   { icon: 'shield', title: 'Проверенные препараты', text: 'зарегистрированы в РФ' },
   { icon: 'stethoscope', title: 'По назначению врача', text: 'с точной дозировкой' },
   { icon: 'clock', title: 'Без очередей', text: 'по предварительной записи' },
@@ -67,7 +67,8 @@ const facts = [
           <div class="drip-body">
             <h2 class="t-title">{{ item.name }}</h2>
             <p class="t-body">{{ item.text }}</p>
-            <p class="t-price drip-price">{{ item.price }}</p>
+            <p class="t-price drip-price">{{ rub(item.price) }}</p>
+            <p class="drip-course">Курс 9 + 1 в подарок — <b>{{ rub(item.course10) }}</b></p>
           </div>
         </article>
       </div>

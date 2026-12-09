@@ -2,7 +2,7 @@
 withDefaults(defineProps<{
   note?: string
 }>(), {
-  note: 'до 31 декабря',
+  note: 'до 19 декабря',
 })
 </script>
 

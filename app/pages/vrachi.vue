@@ -37,7 +37,7 @@ const services = [
               <span class="t-body">{{ item.text }}</span>
             </li>
           </ul>
-          <PriceOffer note="первичный приём до 31 декабря" />
+          <PriceOffer note="первичный приём до 19 декабря" />
           <div class="ln-ctas">
             <a class="ln-btn ln-btn--primary" href="#zapis"><span class="t-btn">Записаться к врачу</span></a>
             <a class="ln-btn ln-btn--ghost" :href="clinic.phoneHref"><span class="t-btnPlum">{{ clinic.phone }}</span></a>

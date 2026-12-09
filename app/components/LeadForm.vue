@@ -10,6 +10,7 @@ const name = ref('')
 const phone = ref('')
 const comment = ref('')
 const company = ref('')
+let started = Date.now()
 const pending = ref(false)
 const done = ref(false)
 const error = ref('')
@@ -28,10 +29,14 @@ async function submit() {
         comment: comment.value,
         page: props.page,
         company: company.value,
+        started,
       }),
     })
     const data = await response.json().catch(() => null) as { ok?: boolean, skipped?: boolean, error?: string } | null
     if (!response.ok || !data?.ok) {
+      if (response.status === 422 && data?.error === 'Отправьте заявку ещё раз.') {
+        started = Date.now() - 5000
+      }
       error.value = data?.error || 'Заявка не ушла. Позвоните, пожалуйста.'
       return
     }

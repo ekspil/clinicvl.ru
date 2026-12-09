@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { clinic } from '~/data/clinic'
-import { drips } from '~/data/drips'
+import { drips, rub } from '~/data/drips'
 
 useClinicSeo(
   'Снижение веса под контролем врача во Владивостоке — Clean Clinic',
-  'Программа снижения веса в Clean Clinic на Горшкова, 8: консультация терапевта, анализы и капельницы по назначению. Приём 91 ₽ до 31 декабря 2026.',
+  'Программа снижения веса в Clean Clinic на Горшкова, 8: консультация терапевта, анализы и капельницы по назначению. Приём 91 ₽ до 19 декабря 2026.',
   '/snizhenie-vesa',
 )
 
@@ -17,12 +17,12 @@ const reasons = [
 
 const steps = [
   { icon: 'stethoscope', title: 'Консультация', text: 'Терапевт разбирает жалобы, питание, образ жизни и уже сданные анализы.' },
-  { icon: 'flask', title: 'Анализы', text: 'Только нужные показатели: общий, клинический, биохимический анализ крови.' },
+  { icon: 'flask', title: 'Анализы', text: 'Только нужные показатели: анализы крови и других биоматериалов.' },
   { icon: 'clipboard', title: 'Программа', text: 'Персональный план и, если нужно, курс капельниц для поддержки обмена веществ.' },
   { icon: 'trend', title: 'Контроль', text: 'Повторные визиты, отслеживание динамики и корректировка программы.' },
 ]
 
-const picks = ['Экспресс похудение', 'Детокс экспресс', 'Очищение +']
+const picks = ['Экспресс-похудение', 'Очищение +', 'Поддержка печени']
   .map(name => drips.find(item => item.name === name))
   .filter(item => item !== undefined)
 </script>
@@ -34,14 +34,14 @@ const picks = ['Экспресс похудение', 'Детокс экспре
       <div class="page-hero">
         <div class="page-hero-copy">
           <p class="t-eyebrow">Программа снижения веса</p>
-          <h1 class="t-display page-h1">Похудеть без диет и&nbsp;спорта — <span>под контролем врача</span></h1>
+          <h1 class="t-display page-h1">Похудеть без лишних усилий — <span>под контролем врача</span></h1>
           <p class="t-lead">Не просто избавляем от лишнего, а находим медицинскую причину. Программа строится на консультации терапевта и ваших анализах.</p>
           <ul class="hero-checks">
             <li><UiIcon name="check" :size="18" /> Без жёстких ограничений в питании</li>
             <li><UiIcon name="check" :size="18" /> Индивидуальный план от врача</li>
             <li><UiIcon name="check" :size="18" /> Капельницы для поддержки обмена веществ — по назначению</li>
           </ul>
-          <PriceOffer note="консультация до 31 декабря" />
+          <PriceOffer note="консультация до 19 декабря" />
           <div class="ln-ctas">
             <a class="ln-btn ln-btn--primary" href="#zapis"><span class="t-btn">Записаться на консультацию</span></a>
             <a class="ln-btn ln-btn--ghost" :href="clinic.phoneHref"><span class="t-btnPlum">{{ clinic.phone }}</span></a>
@@ -103,7 +103,8 @@ const picks = ['Экспресс похудение', 'Детокс экспре
           <div class="drip-body">
             <h3 class="t-title">{{ item.name }}</h3>
             <p class="t-body">{{ item.text }}</p>
-            <p class="t-price drip-price">{{ item.price }}</p>
+            <p class="t-price drip-price">{{ rub(item.price) }}</p>
+            <p class="drip-course">Курс 9 + 1 в подарок — <b>{{ rub(item.course10) }}</b></p>
           </div>
         </article>
       </div>

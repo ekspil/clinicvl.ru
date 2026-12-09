@@ -21,7 +21,7 @@ withDefaults(defineProps<{
         <p :class="dark ? 't-eyebrowBlush' : 't-eyebrow'">Запись на приём</p>
         <h2 :class="dark ? 't-h2Cream' : 't-h2'">{{ title }}</h2>
         <p :class="dark ? 't-leadCream' : 't-lead'">{{ text }}</p>
-        <PriceOffer class="lead-offer" :class="{ 'lead-offer--dark': dark }" note="приём до 31 декабря" />
+        <PriceOffer class="lead-offer" :class="{ 'lead-offer--dark': dark }" note="приём до 19 декабря" />
         <ul class="lead-contacts" :class="{ 'lead-contacts--dark': dark }">
           <li>
             <span class="icon-dot"><UiIcon name="phone" :size="18" /></span>

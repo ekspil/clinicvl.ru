@@ -6,7 +6,7 @@ export const clinic = {
   postal: '690911',
   phone: '+7 (924) 720-30-20',
   phoneHref: 'tel:+79247203020',
-  email: 'welcome@clean-clinic.ru',
+  email: 'info.clean-clinic@bk.ru',
   instagram: 'https://www.instagram.com/clean_clinic.vl/',
   instagramLabel: '@clean_clinic.vl',
   map: 'https://yandex.ru/maps/?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%90%D0%B4%D0%BC%D0%B8%D1%80%D0%B0%D0%BB%D0%B0%20%D0%93%D0%BE%D1%80%D1%88%D0%BA%D0%BE%D0%B2%D0%B0%208',

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { clinic, doctor } from '~/data/clinic'
-import { drips } from '~/data/drips'
+import { drips, minDripPrice, rub } from '~/data/drips'
 
 useClinicSeo(
   'Clean Clinic на Горшкова — снижение веса, терапевт и капельницы во Владивостоке',
@@ -10,7 +10,7 @@ useClinicSeo(
 
 const trust = [
   { icon: 'stethoscope', title: 'Врач-терапевт, нутрициолог', text: 'приём по предварительной записи' },
-  { icon: 'droplet', title: 'Более 250 капельниц', text: 'из 35 видов компонентов' },
+  { icon: 'droplet', title: 'Большой выбор капельниц', text: 'из 35 видов компонентов' },
   { icon: 'shield', title: 'Проверенные препараты', text: 'зарегистрированы в РФ' },
   { icon: 'flask', title: 'Анализы по назначению', text: 'без лишних обследований' },
 ]
@@ -42,7 +42,7 @@ const programs = [
     text: 'Состав подбирает врач под задачу: снижение веса, энергия, иммунитет, восстановление.',
     points: ['Точная дозировка', 'Под контролем медперсонала', 'В комфортных условиях'],
     promo: false,
-    price: 'от 3 500 ₽',
+    price: `от ${rub(minDripPrice)}`,
     to: '/iv-terapiya',
   },
   {
@@ -50,7 +50,7 @@ const programs = [
     title: 'Анализы',
     image: '/img/program-labs.jpg',
     alt: 'Пробирки с кровью для лабораторных анализов',
-    text: 'Общий, клинический и биохимический анализ крови. Назначаются индивидуально, а не пакетом для всех.',
+    text: 'Анализы крови и исследование любых биоматериалов. Назначаются индивидуально, а не пакетом для всех.',
     points: ['Только нужные показатели', 'Расшифровка на приёме', 'Стоимость известна заранее'],
     promo: false,
     price: 'по назначению',
@@ -81,14 +81,14 @@ const benefits = [
   { icon: 'smile', text: 'Доброжелательное обслуживание и комфортные условия процедур' },
 ]
 
-const featured = ['Экспресс похудение', 'Детокс экспресс', 'Энергия +']
+const featured = ['Экспресс-похудение', 'Очищение +', 'Энергия +']
   .map(name => drips.find(item => item.name === name))
   .filter(item => item !== undefined)
 
 const faq = [
   { q: 'Можно прийти сразу на капельницу?', a: 'Нет. Сначала приём терапевта: врач оценит состояние, при необходимости назначит анализы и подберёт состав капельницы.' },
-  { q: 'Сколько стоит консультация?', a: 'Обычная цена приёма — 2 000 ₽. С 1 по 31 декабря 2026 года — 91 ₽ в честь открытия клиники. Запись предварительная.' },
-  { q: 'Можно похудеть без диет и спорта?', a: 'Лишний вес часто связан с обменом веществ, дефицитами или гормонами. Врач ищет причину и предлагает план без жёстких ограничений. Результат индивидуален.' },
+  { q: 'Сколько стоит консультация?', a: 'Обычная цена приёма — 2 000 ₽. С 1 по 19 декабря 2026 года — 91 ₽ в честь открытия клиники. Запись предварительная.' },
+  { q: 'Придётся сидеть на жёсткой диете?', a: 'Нет. Лишний вес часто связан с обменом веществ, дефицитами или гормонами. Врач ищет причину и предлагает план, который легко встроить в привычную жизнь, — без голодовок и изнурительных тренировок. Результат индивидуален.' },
   { q: 'Кто ведёт приём?', a: `${doctor.name} — ${doctor.role.toLowerCase()}, специалист превентивной медицины.` },
   { q: 'Где находится клиника?', a: `${clinic.postal}, г. ${clinic.city}, ${clinic.address}. Телефон для записи: ${clinic.phone}.` },
 ]
@@ -100,10 +100,10 @@ const faq = [
     <div class="hero-inner">
       <div class="hero-copy">
         <p class="t-eyebrow">Clean Clinic · Владивосток, Адмирала Горшкова, 8</p>
-        <h1 class="t-display hero-h1">Поможем похудеть без <span>ограничений</span>, без <span>диет</span> и без <span>спорта</span></h1>
+        <h1 class="t-display hero-h1">Поможем похудеть <span>без лишних усилий</span> — с&nbsp;заботой врача</h1>
         <p class="t-lead hero-lead">Не просто уберём лишнее, а найдём медицинскую причину. Программу составляет врач-терапевт по вашим анализам.</p>
         <div class="hero-promo">
-          <span class="hero-promo-label">Акция до 31 декабря</span>
+          <span class="hero-promo-label">Акция до 19 декабря</span>
           <p class="hero-promo-title">Приём терапевта</p>
           <p class="hero-promo-price">
             <span class="hero-promo-new">91 ₽</span>
@@ -173,7 +173,7 @@ const faq = [
               </li>
             </ul>
             <div class="program-foot">
-              <PriceOffer v-if="item.promo" note="до 31 декабря" />
+              <PriceOffer v-if="item.promo" note="до 19 декабря" />
               <p v-else class="t-price" :class="{ 'price-text': !item.price.includes('₽') }">{{ item.price }}</p>
               <NuxtLink class="link-arrow" :to="item.to">Подробнее <UiIcon name="arrow" :size="18" /></NuxtLink>
             </div>
@@ -262,7 +262,7 @@ const faq = [
             <li><UiIcon name="shield" :size="18" /> Превентивная медицина</li>
           </ul>
           <p class="t-body">Проводит консультации, разбирает анализы и подбирает индивидуальную программу. Если капельница нужна — назначает состав и дозировку, если нет — честно скажет об этом.</p>
-          <PriceOffer note="первичный приём до 31 декабря" />
+          <PriceOffer note="первичный приём до 19 декабря" />
           <div class="ln-ctas">
             <a class="ln-btn ln-btn--primary" href="#zapis"><span class="t-btn">Записаться к врачу</span></a>
             <NuxtLink class="link-arrow" to="/vrachi">Подробнее о враче <UiIcon name="arrow" :size="18" /></NuxtLink>
@@ -277,7 +277,7 @@ const faq = [
       <div class="section-head">
         <p class="t-eyebrow">IV-терапия</p>
         <h2 class="t-h2">Капельницы для снижения веса и энергии</h2>
-        <p class="t-lead">Состав и курс назначает врач после консультации. Всего в клинике более 250 капельниц.</p>
+        <p class="t-lead">Состав и курс назначает врач после консультации. В клинике большой выбор капельниц — под любую задачу.</p>
       </div>
       <div class="drip-grid">
         <article v-for="item in featured" :key="item.name" class="drip-card">
@@ -285,7 +285,8 @@ const faq = [
           <div class="drip-body">
             <h3 class="t-title">{{ item.name }}</h3>
             <p class="t-body">{{ item.text }}</p>
-            <p class="t-price drip-price">{{ item.price }}</p>
+            <p class="t-price drip-price">{{ rub(item.price) }}</p>
+            <p class="drip-course">Курс 9 + 1 в подарок — <b>{{ rub(item.course10) }}</b></p>
           </div>
         </article>
       </div>
