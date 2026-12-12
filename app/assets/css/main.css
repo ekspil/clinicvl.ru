@@ -65,7 +65,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--c-plum); outli
 .t-bodyStrong { font-family: var(--sans); font-weight: 600; font-size: 16px; line-height: 1.45em; color: var(--c-plumInk); }
 .t-small { font-family: var(--sans); font-weight: 400; font-size: 14.5px; line-height: 1.5em; color: var(--c-muted); }
 .t-fine { font-family: var(--sans); font-weight: 400; font-size: 13px; line-height: 1.55em; color: var(--c-muted); }
-.t-fine a { color: var(--c-plum); }
+.t-fine a, .t-body a { color: var(--c-plum); }
 .t-price { font-family: var(--serif); font-weight: 600; font-size: 32px; line-height: 1.1em; letter-spacing: -0.01em; color: var(--c-plumInk); }
 .t-no { font-family: var(--serif); font-weight: 500; font-size: 15px; line-height: 1.2em; letter-spacing: 0.06em; color: var(--c-blushDeep); font-style: italic; }
 .t-navLink { font-family: var(--sans); font-weight: 600; font-size: 15px; line-height: 1.2em; color: var(--c-plumInk); }

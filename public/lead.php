@@ -207,9 +207,21 @@ if ($name === '' || $phone === '') {
 }
 
 $digits = preg_replace('/\D+/', '', $phone) ?? '';
-if (strlen($digits) < 10 || strlen($digits) > 11 || !preg_match('/^[0-9+()\-\s]{10,30}$/', $phone)) {
+$dropPrefix = str_starts_with(trim($phone), '+')
+    || str_starts_with($digits, '8')
+    || str_starts_with($digits, '7');
+$national = $dropPrefix ? substr($digits, 1) : $digits;
+if (strlen($national) !== 10) {
     fail(422, 'Проверьте номер телефона');
 }
+$phone = sprintf(
+    '+7 (%s) %s-%s-%s',
+    substr($national, 0, 3),
+    substr($national, 3, 3),
+    substr($national, 6, 2),
+    substr($national, 8, 2),
+);
+$digits = $national;
 
 if (preg_match('/https?:|www\./i', $name . "\n" . $comment) === 1) {
     accept(true);

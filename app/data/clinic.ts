@@ -25,6 +25,7 @@ export const doctor = {
 }
 
 export const documents = [
+  { href: '/docs/vypiska-reestr-licenziy.pdf', label: 'Лицензия' },
   { to: '/kontakty#info', label: 'Информация для пациентов' },
   { to: '/kontakty#info', label: 'Контролирующие органы' },
   { to: '/politika', label: 'Политика конфиденциальности' },

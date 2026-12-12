@@ -25,7 +25,10 @@ const bookTo = useBookingLink()
 
         <nav class="footer-col" aria-label="Документы">
           <p class="footer-title">Документы</p>
-          <NuxtLink v-for="item in documents" :key="item.label" :to="item.to">{{ item.label }}</NuxtLink>
+          <template v-for="item in documents" :key="item.label">
+            <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.label }}</a>
+            <NuxtLink v-else :to="item.to">{{ item.label }}</NuxtLink>
+          </template>
         </nav>
 
         <div class="footer-col">
